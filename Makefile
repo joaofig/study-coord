@@ -5,7 +5,7 @@ check:
 	ruff check .
 
 podman-run:
-	podman run \
+	podman run --rm \
 		--name study-coord \
 		-e POSTGRES_USER=postgres \
 		-e POSTGRES_DB=postgres \

@@ -23,9 +23,6 @@ class StudyViewModel(ViewModel):
     is_invalid: bool = False
     validation: str = ""
 
-    change_set = ObservableSet()
-    changed = False
-    is_old: bool = False
     model: StudyModel = StudyModel()
 
     def __post_init__(self):
@@ -40,10 +37,6 @@ class StudyViewModel(ViewModel):
         self.start_date = study.start_date.isoformat()
         self.end_date = study.end_date.isoformat() if study.end_date else None
         self.comments = study.comments or ""
-
-        self.changed = False
-        self.is_old = study.study_id is not None
-        self.change_set.clear()
 
     def to_dto(self) -> StudyDTO:
         print(self.end_date)

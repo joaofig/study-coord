@@ -36,6 +36,7 @@ Research study coordination manager.
 
 - Python 3.14 or higher
 - [uv](https://github.com/astral-sh/uv) installed
+- A container runtime (e.g., Docker)
 
 ### Installation
 
@@ -96,12 +97,12 @@ The web interface will typically be available at `http://localhost:8080`.
 ## Knowledge Graph
 
 This project uses `code-review-graph` to maintain a structural understanding of the codebase. It helps in:
-- Identifying impact radius of changes.
-- Detecting architectural patterns and anti-patterns.
+- Identifying the impact radius of changes.
+- Detecting architectural patterns and antipatterns.
 - Providing context-aware code reviews.
 
 Refer to `AGENTS.md` for more details on using graph tools.
 
 ## License
 
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
+This project is licensed under the MIT License – see the [LICENSE](LICENSE) file for details.
