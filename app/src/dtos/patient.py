@@ -11,6 +11,7 @@ def patient_statuses() -> dict:
         "completed": "✅ Completed",
         "withdrawn": "🚫 Withdrawn Consent",
         "screen_failed": "😡 Screening Failure",
+        "medical_decision": "🩺 Medical Decision",
         "lost": "🤷‍♂️ Lost to Follow-up",
         "dead": "☠️ Dead",
     }
