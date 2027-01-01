@@ -64,7 +64,7 @@ class StudyRowDTO(BaseModel):
 
     @classmethod
     def from_dict(cls, data: dict[str, Any]) -> Self:
-        start_date = data.get("start_date")
+        start_date = data.get("start_date", date.today())
         end_date = data.get("end_date")
 
         if isinstance(start_date, str):

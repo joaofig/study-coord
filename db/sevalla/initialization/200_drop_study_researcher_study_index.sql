@@ -1,0 +1,1 @@
+DROP INDEX IF EXISTS public.study_researcher_study_idx;

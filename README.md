@@ -65,6 +65,11 @@ POSTGRES_USER=your-user
 POSTGRES_PASSWORD=your-password
 ```
 
+When a PostgreSQL connection is opened, the application executes the SQL files in
+`db/sevalla/initialization` in filename order. Keep each file to one repeatable SQL
+statement and use a three-digit numeric prefix that increases by ten (for example,
+`010_create_user_table.sql`, `020_create_study_table.sql`).
+
 ### Running the Application
 
 To start the application, run:

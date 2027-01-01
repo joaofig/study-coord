@@ -164,7 +164,7 @@ async def test_save_persists_valid_study_updates_id_and_notifies(
         patch("src.models.study.StudyModel.repo", fake_repository),
         patch.object(study_dto, "get_user_name", return_value="test-user"),
     ):
-        await view_model.save()
+        await view_model._save()
 
     assert view_model.study_id == NEW_STUDY_ID
     assert len(fake_repository.saved_studies) == 1
@@ -189,7 +189,7 @@ async def test_save_rejects_invalid_study_without_persisting(fake_repository) ->
         patch("src.models.study.StudyModel.repo", fake_repository),
         patch.object(ui, "notify") as notify,
     ):
-        await view_model.save()
+        await view_model._save()
 
     assert fake_repository.saved_studies == []
     notify.assert_called_once()
@@ -225,12 +225,12 @@ async def test_message_load_study_keeps_state_when_missing(fake_repository) -> N
 @pytest.mark.asyncio
 async def test_message_save_study_delegates_to_save() -> None:
     view_model = StudyViewModel()
-    view_model.save = AsyncMock()
+    view_model._save = AsyncMock()
     # view_model.broadcast = AsyncMock()
 
     await view_model.call("save")
 
-    view_model.save.assert_awaited_once_with()
+    view_model._save.assert_awaited_once_with()
     # view_model.broadcast.assert_awaited_once_with(channel="study", message="saved")
 
 

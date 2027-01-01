@@ -1,0 +1,1 @@
+DROP INDEX IF EXISTS public.researcher_number_idx;

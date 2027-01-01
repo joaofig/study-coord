@@ -1,37 +1,28 @@
 from typing import Any
 
+from nicegui import binding
+
 from nicemvvm.tools.observability import GridList
 from nicemvvm.viewmodels.view_model import ViewModel
 from src.models.study import StudyModel
 
 
+@binding.bindable_dataclass
 class StudyListViewModel(ViewModel):
-    selected_id: int = 0
 
     def __init__(self):
         super().__init__()
+        self.selected_id: int = 0
         self.studies = GridList()
         self.model: StudyModel = StudyModel()
 
         self.subscribe(channel="study", messages=["saved"], handler=self._load)
-        self.subscribe(
-            channel="patient", messages=["saved", "deleted"], handler=self._load
-        )
-        self.subscribe(
-            channel="researcher", messages=["saved", "deleted"], handler=self._load
-        )
-        self.subscribe(
-            channel="adverse_event", messages=["saved", "deleted"], handler=self._load
-        )
-        self.subscribe(
-            channel="visit", messages=["saved", "deleted"], handler=self._load
-        )
-        self.subscribe(
-            channel="protocol", messages=["saved", "deleted"], handler=self._load
-        )
-        self.subscribe(
-            channel="monitorization", messages=["saved", "deleted"], handler=self._load
-        )
+        self.subscribe(channel="patient", messages=["saved", "deleted"], handler=self._load)
+        self.subscribe(channel="researcher", messages=["saved", "deleted"], handler=self._load)
+        self.subscribe(channel="adverse_event", messages=["saved", "deleted"], handler=self._load)
+        self.subscribe(channel="visit", messages=["saved", "deleted"], handler=self._load)
+        self.subscribe(channel="protocol", messages=["saved", "deleted"], handler=self._load)
+        self.subscribe(channel="monitorization", messages=["saved", "deleted"], handler=self._load)
 
     async def _load(self, **kwargs):
         studies = await self.model.list()
@@ -43,14 +34,15 @@ class StudyListViewModel(ViewModel):
                 await self._load()
 
             case "delete":
-                study_id = kwargs["study_id"]
-                await self.model.delete(study_id)
-                await self._load()
-                await self.broadcast(
-                    channel="study",
-                    message="deleted",
-                    study_id=study_id
-                )
+                study_id = kwargs.get("study_id", 0)
+                if study_id:
+                    await self.model.delete(int(study_id))
+                    await self._load()
+                    await self.broadcast(
+                        channel="study",
+                        message="deleted",
+                        study_id=study_id
+                    )
 
             case "select":
                 self.selected_id = kwargs.get("study_id", 0)

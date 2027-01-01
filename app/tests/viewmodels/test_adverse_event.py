@@ -45,15 +45,10 @@ async def test_adverse_event_view_model_load():
     )
 
     with (
-        patch(
-            "src.models.adverse_event.AdverseEventModel.load",
-            new_callable=AsyncMock,
-            return_value=mock_dto,
-        ),
-        patch(
-            "src.models.patient.PatientModel.load",
-            new_callable=AsyncMock,
-            return_value=None,
+        patch.object(vm.model, "load", new_callable=AsyncMock, return_value=mock_dto),
+        patch.object(vm.patient_model, "list", new_callable=AsyncMock, return_value=[]),
+        patch.object(
+            vm.patient_model, "load", new_callable=AsyncMock, return_value=None
         ),
     ):
         # Action

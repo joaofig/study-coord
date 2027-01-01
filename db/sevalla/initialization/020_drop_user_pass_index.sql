@@ -1,0 +1,1 @@
+DROP INDEX IF EXISTS public.index_user_pass;

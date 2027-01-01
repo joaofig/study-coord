@@ -60,33 +60,33 @@ from src.repositories import EntityRepository
 
 
 class EntityModel:
-    repo = EntityRepository()
+  repo = EntityRepository()
 
-    async def save(self, dto: EntityDTO) -> EntityDTO:
-        """
-        Persist an entity (create or update) and return the updated DTO.
-        Updates the primary key on the DTO if it was newly inserted.
-        """
-        result = await self.repo.save(dto)
-        if result and "entity_id" in result:
-            dto.entity_id = result["entity_id"]
-        return dto
+  async def save(self, dto: EntityDTO) -> EntityDTO:
+    """
+    Persist an entity (create or update) and return the updated DTO.
+    Updates the primary key on the DTO if it was newly inserted.
+    """
+    result = await self.repo._save(dto)
+    if result and "entity_id" in result:
+      dto.entity_id = result["entity_id"]
+    return dto
 
-    async def load(self, entity_id: int) -> EntityDTO | None:
-        """Load a single entity by primary key."""
-        return await self.repo.load(entity_id)
+  async def load(self, entity_id: int) -> EntityDTO | None:
+    """Load a single entity by primary key."""
+    return await self.repo.load(entity_id)
 
-    async def list(self, parent_id: int = 0) -> builtins.list[EntityDTO]:
-        """List entities, optionally filtered by parent foreign key."""
-        return await self.repo.list(parent_id)
+  async def list(self, parent_id: int = 0) -> builtins.list[EntityDTO]:
+    """List entities, optionally filtered by parent foreign key."""
+    return await self.repo.list(parent_id)
 
-    async def delete(self, entity_id: int) -> None:
-        """Delete an entity by primary key."""
-        await self.repo.delete(entity_id=entity_id)
+  async def delete(self, entity_id: int) -> None:
+    """Delete an entity by primary key."""
+    await self.repo.delete(entity_id=entity_id)
 
-    async def code_exists(self, code: str, parent_id: int = 0) -> bool:
-        """Domain validation check: verify code uniqueness."""
-        return await self.repo.code_exists(code, parent_id)
+  async def code_exists(self, code: str, parent_id: int = 0) -> bool:
+    """Domain validation check: verify code uniqueness."""
+    return await self.repo.code_exists(code, parent_id)
 ```
 
 ---

@@ -1,0 +1,1 @@
+DROP INDEX IF EXISTS public.api_key_hash_idx;

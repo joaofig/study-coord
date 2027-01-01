@@ -3,6 +3,7 @@ import os
 import psycopg
 from dotenv import load_dotenv
 from psycopg import AsyncConnection
+from src.repositories.postgres.initialize import initialize_database
 
 
 async def get_postgres_client() -> AsyncConnection:
@@ -33,4 +34,10 @@ async def get_postgres_client() -> AsyncConnection:
 
         dsn = f"postgresql://{user}:{password}@{host}:{port}/{db}"
 
-    return await psycopg.AsyncConnection.connect(dsn)
+    connection = await psycopg.AsyncConnection.connect(dsn)
+    try:
+        await initialize_database(connection)
+    except BaseException:
+        await connection.close()
+        raise
+    return connection

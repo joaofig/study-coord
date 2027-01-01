@@ -25,7 +25,7 @@ class EntityViewModel(ViewModel):
 
     async def save(self):
         entity = Entity(id=self.entity_id, name=self.name)
-        await entity.save()
+        await entity._save()
         self.entity_id = entity.id
         self.changed = False
         await self.broadcast("entity", "saved")
@@ -35,7 +35,7 @@ class EntityViewModel(ViewModel):
             case "save":
                 await self.save()
             case "load":
-                # ... load logic ...
+            # ... load logic ...
 ```
 
 ### List ViewModel

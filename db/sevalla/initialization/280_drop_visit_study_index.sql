@@ -1,0 +1,1 @@
+DROP INDEX IF EXISTS public.visit_study_idx;

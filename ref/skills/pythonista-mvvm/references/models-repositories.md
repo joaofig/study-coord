@@ -42,14 +42,15 @@ Models are located in `src/models/`. They are typically `dataclasses`.
 @dataclass
 class Entity:
     id: int = 0
+
     # ... fields ...
 
     def to_dict(self) -> dict:
-        return { ... }
+        return {...}
 
     async def save(self):
         repo = EntityRepository()
-        data = await repo.save(self.to_dict())
+        data = await repo._save(self.to_dict())
         self.id = data["id"]
 ```
 

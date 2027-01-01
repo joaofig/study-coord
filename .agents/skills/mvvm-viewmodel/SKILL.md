@@ -86,173 +86,173 @@ from nicemvvm.viewmodels.view_model import ViewModel
 
 @binding.bindable_dataclass
 class EntityViewModel(ViewModel):
-    entity_id: int = 0
-    parent_id: int = 0
-    code: str = ""
-    name: str = ""
-    status: str = "active"
-    start_date: str = date.today().isoformat()
-    end_date: str | None = None
-    comments: str = ""
+   entity_id: int = 0
+   parent_id: int = 0
+   code: str = ""
+   name: str = ""
+   status: str = "active"
+   start_date: str = date.today().isoformat()
+   end_date: str | None = None
+   comments: str = ""
 
-    # Audit fields
-    created_at: datetime = datetime.now()
-    created_by: str = ""
-    updated_at: datetime = datetime.now()
-    updated_by: str = ""
+   # Audit fields
+   created_at: datetime = datetime.now()
+   created_by: str = ""
+   updated_at: datetime = datetime.now()
+   updated_by: str = ""
 
-    # State & Validation
-    is_invalid: bool = False
-    validation: str = ""
-    changed: bool = False
-    is_old: bool = False
+   # State & Validation
+   is_invalid: bool = False
+   validation: str = ""
+   changed: bool = False
+   is_old: bool = False
 
-    model = EntityModel()
+   model = EntityModel()
 
-    def __post_init__(self):
-        super().__init__()
+   def __post_init__(self):
+      super().__init__()
 
-    def copy(self, entity: EntityDTO):
-        """Populate the ViewModel fields from a DTO."""
-        self.entity_id = entity.entity_id or 0
-        self.parent_id = entity.parent_id or 0
-        self.code = entity.code
-        self.name = entity.name
-        self.status = entity.status
-        self.start_date = entity.start_date.isoformat() if entity.start_date else date.today().isoformat()
-        self.end_date = entity.end_date.isoformat() if entity.end_date else None
-        self.comments = entity.comments or ""
+   def copy(self, entity: EntityDTO):
+      """Populate the ViewModel fields from a DTO."""
+      self.entity_id = entity.entity_id or 0
+      self.parent_id = entity.parent_id or 0
+      self.code = entity.code
+      self.name = entity.name
+      self.status = entity.status
+      self.start_date = entity.start_date.isoformat() if entity.start_date else date.today().isoformat()
+      self.end_date = entity.end_date.isoformat() if entity.end_date else None
+      self.comments = entity.comments or ""
 
-        self.created_at = entity.created_at
-        self.created_by = entity.created_by
-        self.updated_at = entity.updated_at
-        self.updated_by = entity.updated_by
+      self.created_at = entity.created_at
+      self.created_by = entity.created_by
+      self.updated_at = entity.updated_at
+      self.updated_by = entity.updated_by
 
-        self.changed = False
-        self.is_old = self.entity_id > 0
-        self.validation = ""
-        self.is_invalid = False
+      self.changed = False
+      self.is_old = self.entity_id > 0
+      self.validation = ""
+      self.is_invalid = False
 
-    def from_dict(self, data: dict):
-        """Populate the ViewModel fields from a dictionary."""
-        self.entity_id = data.get("entity_id", 0) or 0
-        self.parent_id = data.get("parent_id", 0) or 0
-        self.code = data.get("code", "")
-        self.name = data.get("name", "")
-        self.status = data.get("status", "active")
-        self.start_date = data.get("start_date", date.today().isoformat())
-        self.end_date = data.get("end_date")
-        self.comments = data.get("comments", "") or ""
+   def from_dict(self, data: dict):
+      """Populate the ViewModel fields from a dictionary."""
+      self.entity_id = data.get("entity_id", 0) or 0
+      self.parent_id = data.get("parent_id", 0) or 0
+      self.code = data.get("code", "")
+      self.name = data.get("name", "")
+      self.status = data.get("status", "active")
+      self.start_date = data.get("start_date", date.today().isoformat())
+      self.end_date = data.get("end_date")
+      self.comments = data.get("comments", "") or ""
 
-        self.created_at = dict_to_datetime(data, "created_at") or datetime.now()
-        self.created_by = data.get("created_by", "")
-        self.updated_at = dict_to_datetime(data, "updated_at") or datetime.now()
-        self.updated_by = data.get("updated_by", "")
+      self.created_at = dict_to_datetime(data, "created_at") or datetime.now()
+      self.created_by = data.get("created_by", "")
+      self.updated_at = dict_to_datetime(data, "updated_at") or datetime.now()
+      self.updated_by = data.get("updated_by", "")
 
-        self.changed = False
-        self.is_old = self.entity_id > 0
+      self.changed = False
+      self.is_old = self.entity_id > 0
 
-    def to_dto(self) -> EntityDTO:
-        """Convert current ViewModel state to a typed DTO."""
-        return EntityDTO(
-            entity_id=self.entity_id,
-            parent_id=self.parent_id,
-            code=self.code,
-            name=self.name,
-            status=self.status,
-            start_date=date.fromisoformat(self.start_date) if self.start_date else date.today(),
-            end_date=date.fromisoformat(self.end_date) if self.end_date else None,
-            comments=self.comments or "",
-            created_at=self.created_at,
-            created_by=self.created_by,
-            updated_at=self.updated_at,
-            updated_by=self.updated_by,
-        )
+   def to_dto(self) -> EntityDTO:
+      """Convert current ViewModel state to a typed DTO."""
+      return EntityDTO(
+         entity_id=self.entity_id,
+         parent_id=self.parent_id,
+         code=self.code,
+         name=self.name,
+         status=self.status,
+         start_date=date.fromisoformat(self.start_date) if self.start_date else date.today(),
+         end_date=date.fromisoformat(self.end_date) if self.end_date else None,
+         comments=self.comments or "",
+         created_at=self.created_at,
+         created_by=self.created_by,
+         updated_at=self.updated_at,
+         updated_by=self.updated_by,
+      )
 
-    def to_dict(self) -> dict:
-        """Serialize current state to dictionary."""
-        return {
-            "entity_id": self.entity_id,
-            "parent_id": self.parent_id,
-            "code": self.code,
-            "name": self.name,
-            "status": self.status,
-            "start_date": self.start_date,
-            "end_date": self.end_date,
-            "comments": self.comments or "",
-            "created_at": self.created_at.isoformat(),
-            "created_by": self.created_by,
-            "updated_at": self.updated_at.isoformat(),
-            "updated_by": self.updated_by,
-        }
+   def to_dict(self) -> dict:
+      """Serialize current state to dictionary."""
+      return {
+         "entity_id": self.entity_id,
+         "parent_id": self.parent_id,
+         "code": self.code,
+         "name": self.name,
+         "status": self.status,
+         "start_date": self.start_date,
+         "end_date": self.end_date,
+         "comments": self.comments or "",
+         "created_at": self.created_at.isoformat(),
+         "created_by": self.created_by,
+         "updated_at": self.updated_at.isoformat(),
+         "updated_by": self.updated_by,
+      }
 
-    async def save(self) -> bool:
-        """Validate, persist to mvvm-model, log changes, and broadcast save event."""
-        if not await self.validate():
-            return False
+   async def save(self) -> bool:
+      """Validate, persist to mvvm-model, log changes, and broadcast save event."""
+      if not await self.validate():
+         return False
 
-        entity = self.to_dto()
-        entity.log_change(self.entity_id)
-        await self.model.save(entity)
-        if entity.entity_id:
-            self.entity_id = entity.entity_id
+      entity = self.to_dto()
+      entity.log_change(self.entity_id)
+      await self.model._save(entity)
+      if entity.entity_id:
+         self.entity_id = entity.entity_id
 
-        self.changed = False
-        self.is_old = True
-        await self.broadcast(
-            channel="entity",
-            message="saved",
-            entity_id=self.entity_id,
-            parent_id=self.parent_id,
-        )
-        return True
+      self.changed = False
+      self.is_old = True
+      await self.broadcast(
+         channel="entity",
+         message="saved",
+         entity_id=self.entity_id,
+         parent_id=self.parent_id,
+      )
+      return True
 
-    async def validate(self) -> bool:
-        """Execute business and formatting validations."""
-        self.validation = ""
-        self.is_invalid = False
+   async def validate(self) -> bool:
+      """Execute business and formatting validations."""
+      self.validation = ""
+      self.is_invalid = False
 
-        if not self.code or len(self.code.strip()) == 0:
-            self.validation += "**Code** is required.  \r\n"
-        elif self.entity_id == 0 and await self.model.code_exists(self.code, self.parent_id):
-            self.validation += "**Code** already exists.  \r\n"
+      if not self.code or len(self.code.strip()) == 0:
+         self.validation += "**Code** is required.  \r\n"
+      elif self.entity_id == 0 and await self.model.code_exists(self.code, self.parent_id):
+         self.validation += "**Code** already exists.  \r\n"
 
-        if not self.name or len(self.name.strip()) == 0:
-            self.validation += "**Name** is required.  \r\n"
-        elif len(self.name) < 3:
-            self.validation += "**Name** must be at least 3 characters.  \r\n"
-        elif len(self.name) > 128:
-            self.validation += "**Name** must be at most 128 characters.  \r\n"
+      if not self.name or len(self.name.strip()) == 0:
+         self.validation += "**Name** is required.  \r\n"
+      elif len(self.name) < 3:
+         self.validation += "**Name** must be at least 3 characters.  \r\n"
+      elif len(self.name) > 128:
+         self.validation += "**Name** must be at most 128 characters.  \r\n"
 
-        if self.start_date and not is_date(self.start_date):
-            self.validation += "**Start date** must be a valid date.  \r\n"
+      if self.start_date and not is_date(self.start_date):
+         self.validation += "**Start date** must be a valid date.  \r\n"
 
-        if self.end_date and not is_date(self.end_date):
-            self.validation += "**End date** must be a valid date.  \r\n"
+      if self.end_date and not is_date(self.end_date):
+         self.validation += "**End date** must be a valid date.  \r\n"
 
-        if self.start_date and self.end_date and self.end_date < self.start_date:
-            self.validation += "**End date** must be after **Start date**.  \r\n"
+      if self.start_date and self.end_date and self.end_date < self.start_date:
+         self.validation += "**End date** must be after **Start date**.  \r\n"
 
-        self.is_invalid = len(self.validation) > 0
-        return not self.is_invalid
+      self.is_invalid = len(self.validation) > 0
+      return not self.is_invalid
 
-    async def _on_call(self, msg: str, **kwargs) -> Any:
-        match msg:
-            case "save":
-                return await self.save()
-            case "validate":
-                return await self.validate()
-            case "load":
-                entity_id = kwargs.get("entity_id", 0)
-                if entity_id:
-                    entity = await self.model.load(int(entity_id))
-                    if entity:
-                        self.copy(entity)
-            case "copy":
-                dto = kwargs.get("dto")
-                if dto:
-                    self.copy(dto)
-        return None
+   async def _on_call(self, msg: str, **kwargs) -> Any:
+      match msg:
+         case "save":
+            return await self.save()
+         case "validate":
+            return await self.validate()
+         case "load":
+            entity_id = kwargs.get("entity_id", 0)
+            if entity_id:
+               entity = await self.model.load(int(entity_id))
+               if entity:
+                  self.copy(entity)
+         case "copy":
+            dto = kwargs.get("dto")
+            if dto:
+               self.copy(dto)
+      return None
 ```
 
 ---

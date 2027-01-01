@@ -1,0 +1,1 @@
+ALTER TABLE IF EXISTS public.patient DROP CONSTRAINT IF EXISTS number_study_unique;

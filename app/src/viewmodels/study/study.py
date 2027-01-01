@@ -53,7 +53,7 @@ class StudyViewModel(ViewModel):
             comments=self.comments,
         )
 
-    async def save(self):
+    async def _save(self):
         if not await self._validate():
             ui.notify(self.validation, color="negative")
             return
@@ -63,16 +63,19 @@ class StudyViewModel(ViewModel):
         self.study_id = study.study_id
         await self.broadcast("study", "saved", study_id=self.study_id)
 
+    async def _load(self, study_id: int):
+        study = await self.model.load(int(study_id))
+        if study:
+            self.copy(study)
+
     async def _on_call(self, msg: str, **kwargs) -> Any:
         match msg:
             case "load":
                 study_id = kwargs.get("study_id", 0)
-                study = await self.model.load(int(study_id))
-                if study:
-                    self.copy(study)
+                await self._load(int(study_id))
 
             case "save":
-                await self.save()
+                await self._save()
 
             case "validate":
                 return await self._validate()

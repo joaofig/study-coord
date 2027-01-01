@@ -20,6 +20,7 @@ dependencies = [
     "psycopg[binary]>=3.2.4",
     "fastapi>=0.141.1",
     "nicemvvm@git+https://github.com/joaofig/nicemvvm.git",
+    "loguru>=0.8.0",
 ]
 
 
