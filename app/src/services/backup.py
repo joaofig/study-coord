@@ -2,6 +2,7 @@ import json
 from datetime import date, datetime
 from typing import Any
 
+from loguru import logger
 from psycopg.rows import dict_row
 from src.repositories.postgres.client import get_postgres_connection
 
@@ -233,21 +234,31 @@ class BackupService:
         finally:
             await connection.close()
 
+    @classmethod
+    async def _truncate_tables(cls):
+        connection = await get_postgres_connection()
+        try:
+            for table in TABLE_COLUMNS.keys():
+                logger.info(f"Truncating table {table}")
+                async with connection.cursor() as cursor:
+                    await cursor.execute(
+                        f'DELETE FROM "{table}";'
+                    )
+                    await connection.commit()
+        finally:
+            await connection.close()
+
     async def restore(self, backup_text: str, truncate: bool = False) -> None:
         rows_by_table = self._decode_backup(backup_text)
         connection = await get_postgres_connection()
         try:
-            async with connection.transaction(), connection.cursor() as cursor:
-                if truncate:
-                    table_names = ", ".join(
-                        TABLE_SQL_NAMES[table] for table in TRUNCATE_ORDER
-                    )
-                    await cursor.execute(
-                        f"TRUNCATE TABLE {table_names} RESTART IDENTITY"
-                    )
+            if truncate:
+                await self._truncate_tables()
 
-                generated_ids = {table: {} for table in TABLE_COLUMNS}
-                for table in INSERT_ORDER:
+            generated_ids = {table: {} for table in TABLE_COLUMNS}
+            for table in INSERT_ORDER:
+                logger.info(f"Restoring table {table}")
+                async with connection.cursor() as cursor:
                     for row in rows_by_table[table]:
                         old_id = row[TABLE_ID_COLUMNS[table]]
                         values = []
@@ -267,7 +278,7 @@ class BackupService:
                         await cursor.execute(
                             f"INSERT INTO {TABLE_SQL_NAMES[table]} "
                             f"({column_names}) VALUES ({placeholders}) "
-                            f'RETURNING "{TABLE_ID_COLUMNS[table]}"',
+                            f'RETURNING "{TABLE_ID_COLUMNS[table]}";',
                             tuple(values),
                         )
                         generated_row = await cursor.fetchone()
@@ -277,6 +288,8 @@ class BackupService:
                                 "a generated identifier"
                             )
                         generated_ids[table][old_id] = generated_row[0]
+                    await connection.commit()
+                logger.info("Restore complete")
         finally:
             await connection.close()
 
