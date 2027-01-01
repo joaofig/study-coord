@@ -16,3 +16,5 @@ CREATE TABLE IF NOT EXISTS public.study
     CONSTRAINT study_name_key UNIQUE (name)
 )
 TABLESPACE pg_default;
+
+ALTER TABLE public.study ALTER COLUMN start_date DROP NOT NULL;
