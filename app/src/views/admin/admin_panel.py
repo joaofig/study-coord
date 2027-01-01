@@ -2,6 +2,7 @@ from nicegui import ui
 from nicemvvm.tools.tasks import ManagedTasks
 from src.viewmodels import UserListViewModel
 from src.viewmodels.admin.sql import SQLViewModel
+from src.views.admin.backup_view import BackupView
 from src.views.admin.sql_view import SQLView
 from src.views.admin.user_view import UserView
 
@@ -11,6 +12,7 @@ class AdminPanel:
         with ui.tabs().props("dense no-caps") as tabs:
             users = ui.tab("Users").classes("text-sky-800")
             sql = ui.tab("SQL").classes("text-sky-800")
+            backup = ui.tab("Backup").classes("text-sky-800")
 
         with ui.tab_panels(tabs, value=users, animated=False).classes("w-full h-full"):
             with ui.tab_panel(users).classes("pl-0 pt-0 pb-0 pr-0"):
@@ -21,3 +23,6 @@ class AdminPanel:
             with ui.tab_panel(sql).classes("pl-0 pt-0 pb-0 pr-0"):
                 vm = SQLViewModel()
                 SQLView(vm)
+
+            with ui.tab_panel(backup).classes("pl-0 pt-0 pb-0 pr-0"):
+                BackupView()

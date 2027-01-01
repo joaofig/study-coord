@@ -4,7 +4,7 @@ CREATE TABLE IF NOT EXISTS public.study
     protocol character varying(64) COLLATE pg_catalog."default" NOT NULL,
     name text COLLATE pg_catalog."default" NOT NULL,
     sponsor character varying(128) COLLATE pg_catalog."default" NOT NULL,
-    start_date date NOT NULL DEFAULT now(),
+    start_date date DEFAULT now(),
     end_date date,
     protocol_visits integer NOT NULL DEFAULT 0,
     comments text COLLATE pg_catalog."default",
@@ -16,5 +16,3 @@ CREATE TABLE IF NOT EXISTS public.study
     CONSTRAINT study_name_key UNIQUE (name)
 )
 TABLESPACE pg_default;
-
-ALTER TABLE public.study ALTER COLUMN start_date DROP NOT NULL;

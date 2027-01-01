@@ -42,3 +42,21 @@ async def test_get_postgres_client_closes_connection_if_initialization_fails(
         await client_module.get_postgres_client()
 
     connection.close.assert_awaited_once()
+
+
+@pytest.mark.asyncio
+async def test_get_postgres_connection_does_not_initialize_database(monkeypatch):
+    monkeypatch.setenv("POSTGRES_URL", TEST_POSTGRES_URL)
+    connection = AsyncMock()
+    connect = AsyncMock(return_value=connection)
+    initialize = AsyncMock()
+
+    with (
+        patch.object(client_module.psycopg.AsyncConnection, "connect", connect),
+        patch.object(client_module, "initialize_database", initialize),
+    ):
+        result = await client_module.get_postgres_connection()
+
+    assert result is connection
+    connect.assert_awaited_once_with(TEST_POSTGRES_URL)
+    initialize.assert_not_awaited()

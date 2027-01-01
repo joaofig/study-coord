@@ -6,13 +6,8 @@ from psycopg import AsyncConnection
 from src.repositories.postgres.initialize import initialize_database
 
 
-async def get_postgres_client() -> AsyncConnection:
-    """
-    Create and return a Postgres connection instance.
-
-    Returns:
-        AsyncConnection: A psycopg AsyncConnection instance.
-    """
+async def get_postgres_connection() -> AsyncConnection:
+    """Create a raw Postgres connection without running initialization scripts."""
     load_dotenv()
 
     # Try getting DSN from environment
@@ -34,7 +29,12 @@ async def get_postgres_client() -> AsyncConnection:
 
         dsn = f"postgresql://{user}:{password}@{host}:{port}/{db}"
 
-    connection = await psycopg.AsyncConnection.connect(dsn)
+    return await psycopg.AsyncConnection.connect(dsn)
+
+
+async def get_postgres_client() -> AsyncConnection:
+    """Create a Postgres connection and initialize the application schema."""
+    connection = await get_postgres_connection()
     try:
         await initialize_database(connection)
     except BaseException:
